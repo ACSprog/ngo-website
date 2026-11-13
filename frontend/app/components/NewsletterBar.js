@@ -1,18 +1,22 @@
 'use client'
 import { useState } from 'react'
+import { sendForm } from '../lib/sendForm'
+import { SITE } from '../lib/site'
 
 export default function NewsletterBar() {
   const [email, setEmail]         = useState('')
   const [subscribed, setSubscribed] = useState(false)
   const [error, setError]         = useState('')
 
-  const handleSubscribe = () => {
+  const handleSubscribe = async () => {
     if (!email || !email.includes('@')) {
       setError('Please enter a valid email address.')
       return
     }
     setError('')
-    setSubscribed(true)
+    const res = await sendForm('Newsletter sign-up', { Email: email })
+    if (res.ok) setSubscribed(true)
+    else setError(`Could not subscribe right now. Please email ${SITE.email}.`)
   }
 
   return (

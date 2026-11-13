@@ -188,7 +188,7 @@ export default function PrivacyPage() {
               <li><strong>Right to data portability:</strong> Request your data in a machine-readable format</li>
               <li><strong>Right to withdraw consent:</strong> Unsubscribe from communications at any time</li>
             </ul>
-            <p style={prose}>To exercise any of these rights, contact us at <strong>privacy@bupefoundation.org</strong>. We will respond within 30 days.</p>
+            <p style={prose}>To exercise any of these rights, contact us at <strong>thebupefoundation@gmail.com</strong>. We will respond within 30 days.</p>
           </section>
 
           <section id="cookies">
@@ -205,7 +205,7 @@ export default function PrivacyPage() {
           <section id="children">
             <h2 style={h2s}>8. Children's Privacy</h2>
             <p style={prose}>Our website is not directed at children under 13. We do not knowingly collect personal data directly from children under 13 through our website. All data about the children in our care programmes is collected from their adult guardians with explicit written consent, and is handled with the highest level of protection.</p>
-            <p style={prose}>If you believe we have collected information from a child without appropriate consent, please contact us immediately at <strong>safeguarding@bupefoundation.org</strong>.</p>
+            <p style={prose}>If you believe we have collected information from a child without appropriate consent, please contact us immediately at <strong>thebupefoundation@gmail.com</strong>.</p>
           </section>
 
           <section id="security">
@@ -217,7 +217,7 @@ export default function PrivacyPage() {
               <li>Staff training on data protection and confidentiality</li>
               <li>Regular security reviews of our systems and processes</li>
             </ul>
-            <p style={prose}>No method of transmission over the internet is 100% secure. If you become aware of any security breach, please contact us immediately at <strong>security@bupefoundation.org</strong>.</p>
+            <p style={prose}>No method of transmission over the internet is 100% secure. If you become aware of any security breach, please contact us immediately at <strong>thebupefoundation@gmail.com</strong>.</p>
           </section>
 
           <section id="changes">
@@ -230,9 +230,8 @@ export default function PrivacyPage() {
             <p style={prose}>For any questions about this Privacy Policy or your personal data, please contact:</p>
             <div style={{ backgroundColor: '#F3E5F5', borderRadius: '16px', padding: '24px', border: '2px solid var(--purple)', marginTop: '16px' }}>
               <p style={{ margin: '0 0 8px', fontFamily: "'Playfair Display', serif", color: 'var(--purple)', fontSize: '18px' }}>Bupe Foundation — Data Controller</p>
-              <p style={{ margin: '0 0 4px', fontSize: '14px', fontFamily: "'Lato', sans-serif", color: 'var(--text)' }}>📧 privacy@bupefoundation.org</p>
-              <p style={{ margin: '0 0 4px', fontSize: '14px', fontFamily: "'Lato', sans-serif", color: 'var(--text)' }}>📞 +260 97X XXX XXX</p>
-              <p style={{ margin: 0, fontSize: '14px', fontFamily: "'Lato', sans-serif", color: 'var(--text)' }}>📍 14 Kafue Road, Mtendere East, Lusaka, Zambia</p>
+              <p style={{ margin: '0 0 4px', fontSize: '14px', fontFamily: "'Lato', sans-serif", color: 'var(--text)' }}>📧 thebupefoundation@gmail.com</p>
+              <p style={{ margin: '0 0 4px', fontSize: '14px', fontFamily: "'Lato', sans-serif", color: 'var(--text)' }}>📞 +260 97 322 9312</p>
             </div>
           </section>
 

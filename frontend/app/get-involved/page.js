@@ -5,7 +5,6 @@ import Link from 'next/link'
 export default function GetInvolvedPage() {
   const [activeTab, setActiveTab]     = useState('volunteer')
   const [activeEvent, setActiveEvent] = useState(0)
-  const [countdown, setCountdown]     = useState({ days: 0, hours: 0, mins: 0, secs: 0 })
 
   const volunteerRoles = [
     { icon: '📚', title: 'Teaching & Tutoring',       desc: 'Help children with schoolwork, literacy and numeracy. Perfect for teachers, students and anyone who loves education.', commitment: '4 hrs/week',     skills: 'Teaching, Patience',      spots: 5, color: '#F3E5F5', border: '#6B2D8B' },
@@ -31,27 +30,6 @@ export default function GetInvolvedPage() {
     { id: 'guardian', icon: '🛡️', title: 'Child Guardian', price: 'K300/month', desc: "Sponsor a specific child's full needs — education, nutrition, care and emotional support.",   perks: ['All Champion benefits', 'Child sponsorship letter', 'Progress reports', 'Birthday card from child', 'Annual visit opportunity'],                   color: '#E8F5E9', border: '#2E7D32' },
   ]
 
-  const events = [
-    { title: 'Annual Fundraising Gala 2026', date: 'April 15, 2026',  time: '18:00 – 22:00', location: 'Lusaka Intercontinental Hotel', type: 'Fundraiser', icon: '🎉', desc: 'Our flagship annual event featuring dinner, live music, silent auction and inspiring stories from the children.', spots: 200, registered: 147, color: '#F3E5F5', border: '#6B2D8B', eventDate: new Date('2026-04-15T18:00:00') },
-    { title: 'Community Volunteer Day',      date: 'March 8, 2026',   time: '08:00 – 16:00', location: 'Kafue Community Centre',        type: 'Volunteer',  icon: '🤝', desc: 'A full day of hands-on volunteering — cooking, teaching, building and playing with the children.',                 spots: 50,  registered: 38,  color: '#E8F5E9', border: '#2E7D32', eventDate: new Date('2026-03-08T08:00:00') },
-    { title: 'Child Awareness Walk',         date: 'May 20, 2026',    time: '07:00 – 10:00', location: 'Lusaka City Centre',            type: 'Awareness',  icon: '🚶', desc: 'Join hundreds of supporters for a 5km awareness walk raising visibility for orphaned children.',                    spots: 500, registered: 210, color: '#E3F2FD', border: '#1A4B8C', eventDate: new Date('2026-05-20T07:00:00') },
-    { title: 'Partner Breakfast Meeting',    date: 'March 22, 2026',  time: '08:00 – 10:00', location: 'Lusaka Boardroom',              type: 'Networking', icon: '☕', desc: 'An exclusive breakfast for current and prospective partners to learn about partnership opportunities.',              spots: 30,  registered: 18,  color: '#FFF8E1', border: '#D4A017', eventDate: new Date('2026-03-22T08:00:00') },
-  ]
-
-  useEffect(() => {
-    const nextEvent = new Date('2026-03-08T08:00:00')
-    const timer = setInterval(() => {
-      const diff = nextEvent - new Date()
-      if (diff <= 0) { clearInterval(timer); return }
-      setCountdown({
-        days:  Math.floor(diff / (1000 * 60 * 60 * 24)),
-        hours: Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)),
-        mins:  Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60)),
-        secs:  Math.floor((diff % (1000 * 60)) / 1000),
-      })
-    }, 1000)
-    return () => clearInterval(timer)
-  }, [])
 
   // Reusable contact CTA card
   const ContactCTA = ({ icon, title, desc, subject }) => (
@@ -241,68 +219,18 @@ export default function GetInvolvedPage() {
 
           {/* EVENTS TAB */}
           {activeTab === 'events' && (
-            <div>
-              <div style={{ textAlign: 'center', marginBottom: '50px' }}>
-                <div className="section-label">Join Us In Person</div>
-                <h2 className="section-title">Upcoming Events</h2>
-                <div className="divider" style={{ margin: '0 auto 16px' }} />
-                <p style={{ color: 'var(--text-light)', fontSize: '16px', fontFamily: "'Lato', sans-serif", maxWidth: '550px', margin: '0 auto' }}>
-                  Meet our team, connect with supporters and experience the Bupe mission firsthand.
+            <div style={{ textAlign: 'center', maxWidth: '640px', margin: '0 auto' }}>
+              <div className="section-label">Join Us In Person</div>
+              <h2 className="section-title">Events</h2>
+              <div className="divider" style={{ margin: '0 auto 24px' }} />
+              <div style={{ backgroundColor: 'var(--cream)', borderRadius: '24px', padding: '40px 28px' }}>
+                <div style={{ fontSize: '48px', marginBottom: '12px' }}>📅</div>
+                <p style={{ color: 'var(--text-light)', fontFamily: "'Lato', sans-serif", fontSize: '16px', lineHeight: 1.8, marginBottom: '22px' }}>
+                  There are no events announced right now. Get in touch and we will let you know about our next event.
                 </p>
-              </div>
-              <div style={{ background: 'linear-gradient(135deg, var(--purple-dark), var(--purple))', borderRadius: '24px', padding: '40px', textAlign: 'center', marginBottom: '50px' }}>
-                <div style={{ color: 'var(--gold)', fontSize: '11px', fontWeight: '700', letterSpacing: '4px', textTransform: 'uppercase', fontFamily: "'Lato', sans-serif", marginBottom: '8px' }}>⏰ Next Event In</div>
-                <h3 style={{ fontFamily: "'Playfair Display', serif", color: 'var(--white)', fontSize: '24px', marginBottom: '24px' }}>Community Volunteer Day — March 8, 2026</h3>
-                <div style={{ display: 'flex', gap: '16px', justifyContent: 'center', flexWrap: 'wrap' }}>
-                  {[{ v: countdown.days, l: 'Days' },{ v: countdown.hours, l: 'Hours' },{ v: countdown.mins, l: 'Mins' },{ v: countdown.secs, l: 'Secs' }].map(item => (
-                    <div key={item.l} style={{ backgroundColor: 'rgba(255,255,255,0.1)', borderRadius: '12px', padding: '16px 20px', minWidth: '80px', border: '1px solid rgba(255,255,255,0.15)' }}>
-                      <div style={{ fontFamily: "'Playfair Display', serif", fontSize: '36px', fontWeight: '900', color: 'var(--gold)', lineHeight: 1 }}>{String(item.v).padStart(2, '0')}</div>
-                      <div style={{ fontSize: '11px', color: 'rgba(255,255,255,0.6)', textTransform: 'uppercase', letterSpacing: '2px', fontFamily: "'Lato', sans-serif" }}>{item.l}</div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '24px' }}>
-                {events.map((event, i) => (
-                  <div key={i} style={{ backgroundColor: 'var(--white)', borderRadius: '20px', overflow: 'hidden', boxShadow: '0 4px 24px rgba(107,45,139,0.08)', transition: 'transform 0.3s ease', border: activeEvent === i ? `2px solid ${event.border}` : '2px solid transparent', cursor: 'pointer' }}
-                    onClick={() => setActiveEvent(i)}
-                    onMouseEnter={e => e.currentTarget.style.transform = 'translateY(-4px)'}
-                    onMouseLeave={e => e.currentTarget.style.transform = 'translateY(0)'}
-                  >
-                    <div style={{ backgroundColor: event.color, padding: '24px', borderBottom: `3px solid ${event.border}` }}>
-                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '12px' }}>
-                        <span style={{ fontSize: '40px' }}>{event.icon}</span>
-                        <span style={{ backgroundColor: event.border, color: 'white', fontSize: '11px', fontWeight: '700', padding: '3px 10px', borderRadius: '20px', fontFamily: "'Lato', sans-serif" }}>{event.type}</span>
-                      </div>
-                      <h3 style={{ fontFamily: "'Playfair Display', serif", color: 'var(--purple)', fontSize: '18px', marginBottom: '8px' }}>{event.title}</h3>
-                      <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
-                        <span style={{ fontSize: '13px', color: 'var(--text-light)', fontFamily: "'Lato', sans-serif" }}>📅 {event.date} • {event.time}</span>
-                        <span style={{ fontSize: '13px', color: 'var(--text-light)', fontFamily: "'Lato', sans-serif" }}>📍 {event.location}</span>
-                      </div>
-                    </div>
-                    <div style={{ padding: '20px' }}>
-                      <p style={{ fontSize: '14px', color: 'var(--text-light)', lineHeight: '1.6', marginBottom: '16px' }}>{event.desc}</p>
-                      <div style={{ marginBottom: '16px' }}>
-                        <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '6px' }}>
-                          <span style={{ fontSize: '12px', color: 'var(--text-light)', fontFamily: "'Lato', sans-serif" }}>{event.registered} registered</span>
-                          <span style={{ fontSize: '12px', color: event.border, fontWeight: '700', fontFamily: "'Lato', sans-serif" }}>{event.spots - event.registered} spots left</span>
-                        </div>
-                        <div style={{ backgroundColor: 'var(--grey)', borderRadius: '50px', height: '8px', overflow: 'hidden' }}>
-                          <div style={{ width: `${(event.registered / event.spots) * 100}%`, height: '100%', backgroundColor: event.border, borderRadius: '50px' }} />
-                        </div>
-                      </div>
-                      <Link href="/contact" style={{ display: 'block', textAlign: 'center', backgroundColor: event.border, color: 'white', padding: '12px', borderRadius: '50px', textDecoration: 'none', fontWeight: '700', fontSize: '14px', fontFamily: "'Lato', sans-serif" }}>
-                        Register via Contact →
-                      </Link>
-                    </div>
-                  </div>
-                ))}
-              </div>
-              <div style={{ textAlign: 'center', marginTop: '40px', padding: '24px', backgroundColor: 'var(--cream)', borderRadius: '16px' }}>
-                <p style={{ color: 'var(--text-light)', fontFamily: "'Lato', sans-serif", fontSize: '15px', margin: 0 }}>
-                  📅 Want to be notified of future events?{' '}
-                  <Link href="/contact" style={{ color: 'var(--purple)', fontWeight: '700', textDecoration: 'none', borderBottom: '2px solid var(--gold)' }}>Get in touch →</Link>
-                </p>
+                <Link href="/contact" style={{ display: 'inline-block', backgroundColor: 'var(--purple)', color: 'white', padding: '13px 28px', borderRadius: '50px', textDecoration: 'none', fontWeight: '700', fontFamily: "'Lato', sans-serif" }}>
+                  Contact Us →
+                </Link>
               </div>
             </div>
           )}

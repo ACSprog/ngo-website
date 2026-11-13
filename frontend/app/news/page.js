@@ -1,6 +1,7 @@
 'use client'
 import { useState, useEffect, useRef } from 'react'
 import Link from 'next/link'
+import { sendForm } from '../lib/sendForm'
 
 import { POSTS, EVENTS } from '../data/news'
 
@@ -461,7 +462,7 @@ export default function NewsPage() {
           {!subscribed ? (
             <div style={{ display:'flex', gap:'10px', flexWrap:'wrap', justifyContent:'center' }}>
               <input type="email" placeholder="your@email.com" value={email} onChange={e => setEmail(e.target.value)} style={{ flex:1, minWidth:'240px', padding:'14px 20px', borderRadius:'50px', border:'2px solid rgba(255,255,255,0.2)', fontSize:'15px', ...base, outline:'none', backgroundColor:'rgba(255,255,255,0.1)', color:'var(--white)' }} />
-              <button onClick={() => { if (email && email.includes('@')) setSubscribed(true) }} style={{ backgroundColor:'var(--gold)', color:'var(--dark)', padding:'14px 28px', borderRadius:'50px', border:'none', fontWeight:'700', fontSize:'15px', ...base, cursor:'pointer', whiteSpace:'nowrap' }}>
+              <button onClick={async () => { if (email && email.includes('@')) { const r = await sendForm('Newsletter sign-up', { Email: email }); if (r.ok) setSubscribed(true) } }} style={{ backgroundColor:'var(--gold)', color:'var(--dark)', padding:'14px 28px', borderRadius:'50px', border:'none', fontWeight:'700', fontSize:'15px', ...base, cursor:'pointer', whiteSpace:'nowrap' }}>
                 Subscribe 💛
               </button>
             </div>

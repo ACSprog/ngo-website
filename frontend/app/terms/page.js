@@ -146,7 +146,7 @@ export default function TermsPage() {
               <li>Recurring donations can be cancelled by contacting us at any time</li>
             </ul>
             <h3 style={h3s}>Refunds</h3>
-            <p style={prose}>If a donation was made in error or fraudulently, please contact us within 7 days at <strong>donations@bupefoundation.org</strong>. We will consider refund requests on a case-by-case basis. We are not responsible for errors made by third-party payment processors.</p>
+            <p style={prose}>If a donation was made in error or fraudulently, please contact us within 7 days at <strong>thebupefoundation@gmail.com</strong>. We will consider refund requests on a case-by-case basis. We are not responsible for errors made by third-party payment processors.</p>
             <h3 style={h3s}>Fund Allocation</h3>
             <p style={prose}>Donations are used in accordance with the fund allocation described on our Donate page (75% to programmes, 25% to operations). Where a donor designates a specific programme, we will honour that designation where operationally possible. In exceptional circumstances, funds may be reallocated with a similar purpose.</p>
           </section>
@@ -197,9 +197,8 @@ export default function TermsPage() {
             <p style={prose}>For any questions about these Terms of Use, please contact:</p>
             <div style={{ backgroundColor: '#E8F5E9', borderRadius: '16px', padding: '24px', border: '2px solid var(--green)', marginTop: '16px' }}>
               <p style={{ margin: '0 0 8px', fontFamily: "'Playfair Display', serif", color: '#2E7D32', fontSize: '18px' }}>Bupe Foundation</p>
-              <p style={{ margin: '0 0 4px', fontSize: '14px', fontFamily: "'Lato', sans-serif", color: 'var(--text)' }}>📧 legal@bupefoundation.org</p>
-              <p style={{ margin: '0 0 4px', fontSize: '14px', fontFamily: "'Lato', sans-serif", color: 'var(--text)' }}>📞 +260 97X XXX XXX</p>
-              <p style={{ margin: 0, fontSize: '14px', fontFamily: "'Lato', sans-serif", color: 'var(--text)' }}>📍 14 Kafue Road, Mtendere East, Lusaka, Zambia</p>
+              <p style={{ margin: '0 0 4px', fontSize: '14px', fontFamily: "'Lato', sans-serif", color: 'var(--text)' }}>📧 thebupefoundation@gmail.com</p>
+              <p style={{ margin: '0 0 4px', fontSize: '14px', fontFamily: "'Lato', sans-serif", color: 'var(--text)' }}>📞 +260 97 322 9312</p>
             </div>
           </section>
 

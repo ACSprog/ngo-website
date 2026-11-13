@@ -3,18 +3,6 @@ import { useState, useEffect } from 'react'
 import Link from 'next/link'
 
 export default function DonatePage() {
-  const [totalRaised, setTotalRaised] = useState(127450)
-  const [donorCount, setDonorCount]   = useState(342)
-  const [activeTicker, setActiveTicker] = useState(0)
-
-  const recentDonors = [
-    { name: 'Sarah M.',   location: 'UK',           amount: 'K1,200', time: '2 mins ago',  flag: '🇬🇧' },
-    { name: 'James K.',   location: 'Lusaka',        amount: 'K500',   time: '5 mins ago',  flag: '🇿🇲' },
-    { name: 'Anonymous',  location: 'USA',           amount: 'K2,000', time: '12 mins ago', flag: '🇺🇸' },
-    { name: 'Grace N.',   location: 'South Africa',  amount: 'K800',   time: '18 mins ago', flag: '🇿🇦' },
-    { name: 'David T.',   location: 'Germany',       amount: 'K1,500', time: '25 mins ago', flag: '🇩🇪' },
-    { name: 'Ruth B.',    location: 'Canada',        amount: 'K300',   time: '31 mins ago', flag: '🇨🇦' },
-  ]
 
   const impactBreakdown = [
     { pct: 75, label: 'Direct Program Costs', color: '#6B2D8B', desc: 'Education, nutrition, care and healing programs' },
@@ -35,37 +23,25 @@ export default function DonatePage() {
   const howToDonate = [
     {
       icon: '📱', title: 'Airtel Money',    color: '#E31E24', bg: '#FFF0F0',
-      steps: ['Dial *115# on your Airtel line', 'Select "Send Money"', 'Enter our number: +260 XXX XXX XXX', 'Enter your amount and confirm'],
+      steps: ['Dial *115# on your Airtel line', 'Select "Send Money"', 'Contact us first to get our mobile money number', 'Enter your amount and confirm'],
       note: 'Reference: BUPE DONATION',
     },
     {
       icon: '📲', title: 'MTN Mobile Money', color: '#FFC200', bg: '#FFFBF0',
-      steps: ['Dial *303# on your MTN line', 'Select "Send Money"', 'Enter our number: +260 XXX XXX XXX', 'Enter your amount and confirm'],
+      steps: ['Dial *303# on your MTN line', 'Select "Send Money"', 'Contact us first to get our mobile money number', 'Enter your amount and confirm'],
       note: 'Reference: BUPE DONATION',
     },
     {
       icon: '🏦', title: 'Bank Transfer',   color: '#00447C', bg: '#F0F4FF',
-      steps: ['Bank: ZANACO', 'Account Name: Bupe Foundation', 'Account Number: XXXXXXXXXX', 'Branch Code: XXXX'],
+      steps: ['Bank: ZANACO', 'Account Name: Bupe Foundation', 'Contact us for the account number and branch code'],
       note: 'Use your name as reference',
     },
     {
       icon: '🌍', title: 'International / PayPal', color: '#003087', bg: '#F0F4FF',
-      steps: ['Send to: donate@bupefoundation.org', 'Or contact us for bank SWIFT details', 'All currencies accepted', 'Receipt issued on request'],
+      steps: ['Email thebupefoundation@gmail.com for PayPal details', 'Or contact us for bank SWIFT details', 'All currencies accepted', 'Receipt issued on request'],
       note: 'Contact us to confirm receipt',
     },
   ]
-
-  useEffect(() => {
-    const t = setInterval(() => setActiveTicker(p => (p + 1) % recentDonors.length), 4000)
-    return () => clearInterval(t)
-  }, [])
-
-  useEffect(() => {
-    const t = setInterval(() => {
-      if (Math.random() > 0.7) { setTotalRaised(p => p + Math.floor(Math.random() * 500 + 100)); setDonorCount(p => p + 1) }
-    }, 8000)
-    return () => clearInterval(t)
-  }, [])
 
   return (
     <div>
@@ -85,7 +61,7 @@ export default function DonatePage() {
             Every kwacha goes directly to supporting orphaned and vulnerable children in Zambia. 75% of all donations fund our programs directly.
           </p>
           <div style={{ display: 'flex', gap: '16px', justifyContent: 'center', flexWrap: 'wrap', marginBottom: '32px' }}>
-            {[{ value: `K${totalRaised.toLocaleString()}`, label: 'Raised This Year', live: true },{ value: `${donorCount}+`, label: 'Donors Worldwide', live: true },{ value: '75%', label: 'To Programs Directly' }].map(stat => (
+            {[{ value: '75%', label: 'To Programs Directly' }].map(stat => (
               <div key={stat.label} style={{ backgroundColor: 'rgba(255,255,255,0.1)', backdropFilter: 'blur(8px)', border: '1px solid rgba(255,255,255,0.2)', borderRadius: '16px', padding: '16px 24px', textAlign: 'center', position: 'relative' }}>
                 {stat.live && <span style={{ position: 'absolute', top: '8px', right: '8px', width: '8px', height: '8px', borderRadius: '50%', backgroundColor: '#4CAF50', display: 'block' }} />}
                 <div style={{ fontFamily: "'Playfair Display', serif", fontSize: '28px', fontWeight: '900', color: 'var(--gold)', lineHeight: 1 }}>{stat.value}</div>
@@ -100,20 +76,6 @@ export default function DonatePage() {
           </div>
         </div>
       </section>
-
-      {/* LIVE TICKER */}
-      <div style={{ backgroundColor: 'var(--purple)', padding: '14px 24px' }}>
-        <div style={{ maxWidth: '1100px', margin: '0 auto', display: 'flex', alignItems: 'center', gap: '16px' }}>
-          <div style={{ backgroundColor: 'var(--gold)', color: 'var(--dark)', padding: '4px 12px', borderRadius: '20px', fontSize: '11px', fontWeight: '700', fontFamily: "'Lato', sans-serif", whiteSpace: 'nowrap' }}>💛 LIVE</div>
-          <div style={{ color: 'var(--white)', fontSize: '14px', fontFamily: "'Lato', sans-serif" }}>
-            {recentDonors[activeTicker].flag}{' '}
-            <strong style={{ color: 'var(--gold)' }}>{recentDonors[activeTicker].name}</strong>{' '}from{' '}
-            <strong style={{ color: 'var(--gold)' }}>{recentDonors[activeTicker].location}</strong>{' '}donated{' '}
-            <strong style={{ color: 'var(--gold)' }}>{recentDonors[activeTicker].amount}</strong>{' '}— {recentDonors[activeTicker].time}
-          </div>
-          <div style={{ marginLeft: 'auto', color: 'rgba(255,255,255,0.6)', fontSize: '13px', fontFamily: "'Lato', sans-serif", whiteSpace: 'nowrap' }}>{donorCount} donors and counting 💛</div>
-        </div>
-      </div>
 
       {/* HOW TO DONATE */}
       <section style={{ backgroundColor: 'var(--cream)', padding: '80px 24px' }}>
@@ -191,7 +153,7 @@ export default function DonatePage() {
         </div>
       </section>
 
-      {/* WHERE MONEY GOES + RECENT DONORS */}
+      {/* WHERE MONEY GOES */}
       <section style={{ backgroundColor: 'var(--cream)', padding: '80px 24px' }}>
         <div style={{ maxWidth: '1100px', margin: '0 auto', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '32px' }}>
           <div style={{ backgroundColor: 'var(--white)', borderRadius: '20px', padding: '32px', boxShadow: '0 4px 24px rgba(107,45,139,0.08)' }}>
@@ -208,28 +170,8 @@ export default function DonatePage() {
                 <p style={{ fontSize: '12px', color: 'var(--text-light)', fontFamily: "'Lato', sans-serif", margin: '4px 0 0' }}>{item.desc}</p>
               </div>
             ))}
-            <div style={{ backgroundColor: 'var(--cream)', borderRadius: '10px', padding: '12px', marginTop: '8px' }}>
-              <p style={{ margin: 0, fontSize: '12px', color: 'var(--text-light)', fontFamily: "'Lato', sans-serif", lineHeight: '1.6' }}>
-                📜 We are independently audited annually. View our <Link href="/impact" style={{ color: 'var(--purple)', fontWeight: '700' }}>financial reports</Link>.
-              </p>
-            </div>
           </div>
 
-          <div style={{ backgroundColor: 'var(--white)', borderRadius: '20px', padding: '32px', boxShadow: '0 4px 24px rgba(107,45,139,0.08)' }}>
-            <h4 style={{ fontFamily: "'Playfair Display', serif", color: 'var(--purple)', fontSize: '22px', marginBottom: '24px' }}>💛 Recent Donors</h4>
-            {recentDonors.map((donor, i) => (
-              <div key={i} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '12px 0', borderBottom: i < recentDonors.length - 1 ? '1px solid rgba(107,45,139,0.06)' : 'none' }}>
-                <div style={{ display: 'flex', gap: '10px', alignItems: 'center' }}>
-                  <span style={{ fontSize: '18px' }}>{donor.flag}</span>
-                  <div>
-                    <p style={{ margin: 0, fontSize: '14px', fontWeight: '700', color: 'var(--text)', fontFamily: "'Lato', sans-serif" }}>{donor.name}</p>
-                    <p style={{ margin: 0, fontSize: '12px', color: 'var(--text-light)', fontFamily: "'Lato', sans-serif" }}>{donor.location} · {donor.time}</p>
-                  </div>
-                </div>
-                <span style={{ fontSize: '15px', fontWeight: '900', color: 'var(--green)', fontFamily: "'Playfair Display', serif" }}>{donor.amount}</span>
-              </div>
-            ))}
-          </div>
         </div>
       </section>
 

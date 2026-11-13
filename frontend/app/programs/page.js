@@ -5,7 +5,6 @@ import Link from 'next/link'
 export default function ProgramsPage() {
 
   const [activeProgram, setActiveProgram] = useState(0)
-  const [activeStory, setActiveStory] = useState(0)
   const [activeFilter, setActiveFilter] = useState('All')
   const [searchQuery, setSearchQuery] = useState('')
   const [hoveredArea, setHoveredArea] = useState(null)
@@ -157,52 +156,6 @@ export default function ProgramsPage() {
     },
   ]
 
-  const impactStories = [
-    {
-      name: 'Chisomo, Age 12',
-      program: 'Education Support',
-      location: 'Lusaka',
-      avatar: '👧🏾',
-      color: '#F3E5F5',
-      border: '#6B2D8B',
-      story: 'Chisomo lost both her parents at age 7. With no one to pay her school fees, she was forced to drop out. Bupe Foundation stepped in, sponsored her education and provided a mentor. Today she is top of her class and dreams of becoming a doctor.',
-      quote: 'Bupe Foundation gave me back my future. I will never stop being grateful.',
-      outcome: 'Top of class, full scholarship secured',
-    },
-    {
-      name: 'Mwansa, Age 9',
-      program: 'Nutrition & Health',
-      location: 'Kafue',
-      avatar: '👦🏿',
-      color: '#E8F5E9',
-      border: '#F57C00',
-      story: 'When we first met Mwansa, he was severely malnourished and unable to attend school. Through our community kitchen program and regular health monitoring, Mwansa regained his health. He now attends school daily and loves mathematics.',
-      quote: 'I used to be sick all the time. Now I run and play like any other child!',
-      outcome: 'Healthy weight restored, enrolled in Grade 4',
-    },
-    {
-      name: 'Thandiwe, Age 14',
-      program: 'Emotional Healing',
-      location: 'Livingstone',
-      avatar: '👧🏽',
-      color: '#FFF8E1',
-      border: '#D4A017',
-      story: 'Thandiwe witnessed violence in her home before being taken into care. She was withdrawn, anxious and unable to trust. Through 18 months of trauma counseling and our art therapy program, Thandiwe rediscovered her voice and her joy.',
-      quote: 'I drew my pain and then I drew my hope. Art saved me.',
-      outcome: 'Completed trauma therapy, now mentors younger children',
-    },
-    {
-      name: 'The Banda Family',
-      program: 'Community Empowerment',
-      location: 'Ndola',
-      avatar: '👨‍👩‍👧🏾',
-      color: '#E3F2FD',
-      border: '#1A4B8C',
-      story: 'The Banda family were taking care of 6 orphaned grandchildren on a minimal pension. Through our guardian empowerment program they received business training and a small grant. They started a vegetable garden that now feeds the family and generates income.',
-      quote: 'We thought we were too old to change. Bupe Foundation showed us otherwise.',
-      outcome: 'Self-sustaining vegetable business, all 6 grandchildren in school',
-    },
-  ]
 
   const geographicAreas = [
     { name: 'Lusaka', region: 'Lusaka Province', children: 95, programs: 6, coordinates: { top: '58%', left: '52%' }, color: '#6B2D8B' },
@@ -225,11 +178,6 @@ export default function ProgramsPage() {
   const totalBeneficiaries = programs.reduce((sum, p) => sum + p.beneficiaries, 0)
   const totalCommunities = 18
   const totalPrograms = programs.length
-
-  useEffect(() => {
-    const t = setInterval(() => setActiveStory(p => (p + 1) % impactStories.length), 6000)
-    return () => clearInterval(t)
-  }, [])
 
   return (
     <div>
@@ -404,195 +352,6 @@ export default function ProgramsPage() {
       </section>
 
       {/* ════════════════════════════════
-          IMPACT STORIES
-      ════════════════════════════════ */}
-      <section style={{ backgroundColor: 'var(--white)', padding: '80px 24px' }}>
-        <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
-          <div style={{ textAlign: 'center', marginBottom: '50px' }}>
-            <div className="section-label">Real Lives Changed</div>
-            <h2 className="section-title">Impact Stories</h2>
-            <div className="divider" style={{ margin: '0 auto 16px' }} />
-            <p style={{ color: 'var(--text-light)', fontSize: '16px', fontFamily: "'Lato', sans-serif", maxWidth: '500px', margin: '0 auto' }}>
-              Behind every number is a name, a face and a story of transformation.
-            </p>
-          </div>
-
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '24px' }}>
-            {impactStories.map((story, i) => (
-              <div
-                key={i}
-                onClick={() => setActiveStory(i)}
-                style={{
-                  backgroundColor: story.color,
-                  borderRadius: '20px',
-                  padding: '28px',
-                  borderLeft: `4px solid ${story.border}`,
-                  cursor: 'pointer',
-                  transition: 'transform 0.3s ease, box-shadow 0.3s ease',
-                  border: activeStory === i ? `2px solid ${story.border}` : `2px solid transparent`,
-                  boxShadow: activeStory === i ? `0 12px 32px rgba(0,0,0,0.12)` : 'none',
-                }}
-                onMouseEnter={e => e.currentTarget.style.transform = 'translateY(-4px)'}
-                onMouseLeave={e => e.currentTarget.style.transform = 'translateY(0)'}
-              >
-                <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '16px' }}>
-                  <div style={{ width: '56px', height: '56px', borderRadius: '50%', background: `linear-gradient(135deg, ${story.border}, var(--purple-light))`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '28px', flexShrink: 0 }}>
-                    {story.avatar}
-                  </div>
-                  <div>
-                    <h4 style={{ fontFamily: "'Playfair Display', serif", color: 'var(--purple)', fontSize: '18px', margin: 0 }}>{story.name}</h4>
-                    <p style={{ fontSize: '12px', color: story.border, fontWeight: '700', fontFamily: "'Lato', sans-serif", margin: 0, textTransform: 'uppercase', letterSpacing: '1px' }}>{story.program}</p>
-                    <p style={{ fontSize: '12px', color: 'var(--text-light)', fontFamily: "'Lato', sans-serif", margin: 0 }}>📍 {story.location}</p>
-                  </div>
-                </div>
-
-                <p style={{ fontSize: '14px', color: 'var(--text)', lineHeight: '1.7', marginBottom: '16px', fontFamily: "'Lato', sans-serif" }}>
-                  {story.story}
-                </p>
-
-                <div style={{ backgroundColor: 'rgba(255,255,255,0.6)', borderRadius: '10px', padding: '12px', marginBottom: '12px', borderLeft: `3px solid ${story.border}` }}>
-                  <p style={{ fontSize: '14px', fontStyle: 'italic', color: 'var(--text)', margin: 0, fontFamily: "'Lato', sans-serif" }}>
-                    "{story.quote}"
-                  </p>
-                </div>
-
-                <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                  <span style={{ fontSize: '14px' }}>✅</span>
-                  <span style={{ fontSize: '12px', fontWeight: '700', color: story.border, fontFamily: "'Lato', sans-serif" }}>{story.outcome}</span>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          {/* Share Your Story CTA */}
-          <div style={{ textAlign: 'center', marginTop: '50px', padding: '40px', backgroundColor: 'var(--cream)', borderRadius: '20px', border: '2px dashed rgba(107,45,139,0.2)' }}>
-            <div style={{ fontSize: '36px', marginBottom: '12px' }}>💌</div>
-            <h3 style={{ fontFamily: "'Playfair Display', serif", color: 'var(--purple)', fontSize: '24px', marginBottom: '8px' }}>Do You Have a Story to Share?</h3>
-            <p style={{ color: 'var(--text-light)', fontFamily: "'Lato', sans-serif", fontSize: '15px', marginBottom: '20px', maxWidth: '400px', margin: '0 auto 20px' }}>
-              Have you or someone you know been impacted by Bupe Foundation? Share your story with us.
-            </p>
-            <Link href="/share-story" style={{ backgroundColor: 'var(--purple)', color: 'var(--white)', padding: '14px 32px', borderRadius: '50px', fontWeight: '700', fontSize: '14px', fontFamily: "'Lato', sans-serif", textDecoration: 'none' }}>
-              Share Your Story →
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* ════════════════════════════════
-          GEOGRAPHIC FOCUS
-      ════════════════════════════════ */}
-      <section style={{ backgroundColor: 'var(--cream)', padding: '80px 24px' }}>
-        <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
-          <div style={{ textAlign: 'center', marginBottom: '50px' }}>
-            <div className="section-label">Where We Work</div>
-            <h2 className="section-title">Geographic Focus Areas</h2>
-            <div className="divider" style={{ margin: '0 auto 16px' }} />
-            <p style={{ color: 'var(--text-light)', fontSize: '16px', fontFamily: "'Lato', sans-serif', maxWidth: '500px', margin: '0 auto" }}>
-              We currently operate across 6 major cities and 18 communities in Zambia.
-            </p>
-          </div>
-
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '40px', alignItems: 'start' }}>
-
-            {/* Map Visual */}
-            <div style={{ position: 'relative', backgroundColor: 'var(--white)', borderRadius: '20px', padding: '32px', boxShadow: '0 8px 32px rgba(107,45,139,0.08)', minHeight: '400px', display: 'flex', alignItems: 'center', justifyContent: 'center', flexDirection: 'column' }}>
-              <div style={{ position: 'relative', width: '280px', height: '320px', backgroundColor: '#E8F5E9', borderRadius: '40% 60% 55% 45% / 50% 45% 55% 50%', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                <span style={{ fontSize: '48px', opacity: 0.3 }}>🇿🇲</span>
-                {geographicAreas.map((area, i) => (
-                  <div
-                    key={i}
-                    onMouseEnter={() => setHoveredArea(i)}
-                    onMouseLeave={() => setHoveredArea(null)}
-                    style={{
-                      position: 'absolute',
-                      top: area.coordinates.top,
-                      left: area.coordinates.left,
-                      width: hoveredArea === i ? '20px' : '14px',
-                      height: hoveredArea === i ? '20px' : '14px',
-                      borderRadius: '50%',
-                      backgroundColor: area.color,
-                      border: '3px solid white',
-                      boxShadow: `0 2px 8px rgba(0,0,0,0.3)`,
-                      cursor: 'pointer',
-                      transition: 'all 0.2s ease',
-                      zIndex: hoveredArea === i ? 10 : 1,
-                      transform: 'translate(-50%, -50%)',
-                    }}
-                  />
-                ))}
-                {hoveredArea !== null && (
-                  <div style={{
-                    position: 'absolute',
-                    top: geographicAreas[hoveredArea].coordinates.top,
-                    left: geographicAreas[hoveredArea].coordinates.left,
-                    transform: 'translate(-50%, -130%)',
-                    backgroundColor: 'var(--dark)',
-                    color: 'white',
-                    padding: '8px 12px',
-                    borderRadius: '8px',
-                    fontSize: '12px',
-                    fontFamily: "'Lato', sans-serif",
-                    whiteSpace: 'nowrap',
-                    zIndex: 20,
-                    pointerEvents: 'none',
-                  }}>
-                    <strong>{geographicAreas[hoveredArea].name}</strong><br />
-                    {geographicAreas[hoveredArea].children} children
-                  </div>
-                )}
-              </div>
-              <p style={{ color: 'var(--text-light)', fontSize: '13px', fontFamily: "'Lato', sans-serif", marginTop: '16px', textAlign: 'center' }}>
-                🗺️ Hover over dots to see area details
-              </p>
-            </div>
-
-            {/* Area Cards */}
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-              {geographicAreas.map((area, i) => (
-                <div
-                  key={i}
-                  onMouseEnter={() => setHoveredArea(i)}
-                  onMouseLeave={() => setHoveredArea(null)}
-                  style={{
-                    backgroundColor: hoveredArea === i ? 'var(--white)' : 'var(--white)',
-                    borderRadius: '14px',
-                    padding: '16px 20px',
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: '16px',
-                    cursor: 'pointer',
-                    transition: 'all 0.2s ease',
-                    border: hoveredArea === i ? `2px solid ${area.color}` : '2px solid transparent',
-                    boxShadow: hoveredArea === i ? '0 8px 24px rgba(0,0,0,0.08)' : '0 2px 8px rgba(0,0,0,0.04)',
-                    transform: hoveredArea === i ? 'translateX(6px)' : 'translateX(0)',
-                  }}
-                >
-                  <div style={{ width: '14px', height: '14px', borderRadius: '50%', backgroundColor: area.color, flexShrink: 0, boxShadow: `0 0 0 4px ${area.color}22` }} />
-                  <div style={{ flex: 1 }}>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                      <h4 style={{ fontFamily: "'Playfair Display', serif", color: 'var(--purple)', fontSize: '17px', margin: 0 }}>{area.name}</h4>
-                      <span style={{ fontSize: '12px', color: area.color, fontWeight: '700', fontFamily: "'Lato', sans-serif" }}>{area.children} children</span>
-                    </div>
-                    <p style={{ fontSize: '12px', color: 'var(--text-light)', fontFamily: "'Lato', sans-serif", margin: '2px 0 0' }}>{area.region} • {area.programs} programs active</p>
-                  </div>
-                </div>
-              ))}
-
-              <div style={{ backgroundColor: 'linear-gradient(135deg, var(--purple), var(--purple-light))', borderRadius: '14px', padding: '20px', background: 'linear-gradient(135deg, var(--purple-dark), var(--purple))', marginTop: '8px' }}>
-                <p style={{ color: 'var(--gold)', fontFamily: "'Playfair Display', serif", fontSize: '16px', margin: '0 0 6px', fontWeight: '700' }}>🌍 Expanding Our Reach</p>
-                <p style={{ color: 'rgba(255,255,255,0.8)', fontSize: '13px', fontFamily: "'Lato', sans-serif", margin: '0 0 12px', lineHeight: '1.6' }}>
-                  We plan to expand to 3 new provinces by 2027. Partner with us to make this possible.
-                </p>
-                <Link href="/get-involved" style={{ color: 'var(--gold)', fontSize: '13px', fontWeight: '700', fontFamily: "'Lato', sans-serif", textDecoration: 'none' }}>
-                  Become a Partner →
-                </Link>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ════════════════════════════════
           SDG ALIGNMENT
       ════════════════════════════════ */}
       <section style={{ backgroundColor: 'var(--white)', padding: '80px 24px' }}>
@@ -624,51 +383,6 @@ export default function ProgramsPage() {
                 <div style={{ fontSize: '13px', fontFamily: "'Lato', sans-serif", fontWeight: '700', opacity: 0.9 }}>{sdg.title}</div>
               </div>
             ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ════════════════════════════════
-          PROGRAM PROGRESS TRACKER
-      ════════════════════════════════ */}
-      <section style={{ backgroundColor: 'var(--cream)', padding: '80px 24px' }}>
-        <div style={{ maxWidth: '900px', margin: '0 auto' }}>
-          <div style={{ textAlign: 'center', marginBottom: '50px' }}>
-            <div className="section-label">2026 Targets</div>
-            <h2 className="section-title">Program Progress</h2>
-            <div className="divider" style={{ margin: '0 auto' }} />
-          </div>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
-            {[
-              { label: 'Children in Active Care', current: 120, target: 200, color: 'var(--green)', icon: '🤝' },
-              { label: 'School Sponsorships', current: 180, target: 250, color: 'var(--purple)', icon: '📚' },
-              { label: 'Meals Served Monthly', current: 1200, target: 2000, color: 'var(--orange)', icon: '🍽️' },
-              { label: 'Communities Reached', current: 18, target: 30, color: 'var(--blue)', icon: '🏘️' },
-              { label: 'Counseling Sessions', current: 95, target: 150, color: 'var(--gold-dark)', icon: '💛' },
-            ].map((item, i) => {
-              const pct = Math.round((item.current / item.target) * 100)
-              return (
-                <div key={i} style={{ backgroundColor: 'var(--white)', borderRadius: '16px', padding: '24px', boxShadow: '0 4px 16px rgba(107,45,139,0.06)' }}>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px' }}>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                      <span style={{ fontSize: '24px' }}>{item.icon}</span>
-                      <span style={{ fontFamily: "'Lato', sans-serif", fontWeight: '700', color: 'var(--text)', fontSize: '15px' }}>{item.label}</span>
-                    </div>
-                    <div style={{ textAlign: 'right' }}>
-                      <span style={{ fontFamily: "'Playfair Display', serif", color: item.color, fontSize: '20px', fontWeight: '900' }}>{item.current.toLocaleString()}</span>
-                      <span style={{ color: 'var(--text-light)', fontSize: '13px', fontFamily: "'Lato', sans-serif" }}> / {item.target.toLocaleString()}</span>
-                    </div>
-                  </div>
-                  <div style={{ backgroundColor: 'var(--grey)', borderRadius: '50px', height: '10px', overflow: 'hidden' }}>
-                    <div style={{ width: `${pct}%`, height: '100%', backgroundColor: item.color, borderRadius: '50px', transition: 'width 1s ease' }} />
-                  </div>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: '6px' }}>
-                    <span style={{ fontSize: '11px', color: 'var(--text-light)', fontFamily: "'Lato', sans-serif" }}>Progress: {pct}%</span>
-                    <span style={{ fontSize: '11px', color: 'var(--text-light)', fontFamily: "'Lato', sans-serif" }}>Target: {item.target.toLocaleString()}</span>
-                  </div>
-                </div>
-              )
-            })}
           </div>
         </div>
       </section>

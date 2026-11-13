@@ -64,7 +64,7 @@ export default function ServiceUnavailable() {
           <p style={{ margin: '0 0 12px', fontFamily: "'Lato', sans-serif", fontWeight: '700', fontSize: '14px', color: 'var(--gold)' }}>Need urgent help during maintenance?</p>
           <div style={{ display: 'flex', gap: '20px', justifyContent: 'center', flexWrap: 'wrap' }}>
             <a href="tel:+260973229312" style={{ color: 'rgba(255,255,255,0.85)', fontFamily: "'Lato', sans-serif", fontSize: '14px', textDecoration: 'none' }}>📞 +260 973 229 312</a>
-            <a href="mailto:info@bupefoundation.org" style={{ color: 'rgba(255,255,255,0.85)', fontFamily: "'Lato', sans-serif", fontSize: '14px', textDecoration: 'none' }}>✉️ info@bupefoundation.org</a>
+            <a href="mailto:thebupefoundation@gmail.com" style={{ color: 'rgba(255,255,255,0.85)', fontFamily: "'Lato', sans-serif", fontSize: '14px', textDecoration: 'none' }}>✉️ thebupefoundation@gmail.com</a>
             <a href="https://wa.me/260973229312" target="_blank" rel="noreferrer" style={{ color: 'rgba(255,255,255,0.85)', fontFamily: "'Lato', sans-serif", fontSize: '14px', textDecoration: 'none' }}>💬 WhatsApp</a>
           </div>
         </div>

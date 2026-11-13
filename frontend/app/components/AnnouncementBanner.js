@@ -11,24 +11,12 @@ const COLORS = {
 
 // ── Edit your announcements here ──────────────────────────────────────────
 const ANNOUNCEMENTS = [
-  {
-    id: 1,
-    type: 'info',
-    icon: '🎉',
-    message: 'Annual Fundraising Gala 2026 — April 15 at Lusaka Intercontinental Hotel. Tables from K2,500.',
-    ctaLabel: 'Register Now',
-    ctaLink: '/get-involved',
-    dismissible: true,
-  },
-  {
-    id: 2,
-    type: 'success',
-    icon: '💛',
-    message: 'We now serve 250+ children across 18 communities in Zambia. Thank you for your support!',
-    ctaLabel: 'See Our Impact',
-    ctaLink: '/impact',
-    dismissible: true,
-  },
+  // Add announcements here and the banner appears. Empty = no banner.
+  // {
+  //   id: 1, type: 'info',   // info | warning | success | urgent
+  //   icon: '📢', message: 'Your announcement text',
+  //   ctaLabel: 'Learn more', ctaLink: '/contact', dismissible: true,
+  // },
 ]
 // ─────────────────────────────────────────────────────────────────────────
 

@@ -1,6 +1,8 @@
 'use client'
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
+import { sendForm } from '../lib/sendForm'
+import { SITE } from '../lib/site'
 
 export default function ShareStoryPage() {
 
@@ -56,18 +58,22 @@ export default function ShareStoryPage() {
 
   const years = ['2024', '2023', '2022', '2021', '2020', 'Before 2020']
 
-  const featuredStories = [
-    { name: 'Chisomo M.',   role: 'Sponsored Child',   quote: 'They believed in me when nobody else did.', icon: '👧🏾', color: '#F3E5F5', border: '#6B2D8B' },
-    { name: 'Mrs. Banda',   role: 'Guardian',          quote: 'I am not just surviving — I am providing.', icon: '👵🏾', color: '#E8F5E9', border: '#2E7D32' },
-    { name: 'Dr. Emmanuel', role: 'Volunteer',         quote: 'The children here are known by name.',      icon: '👨🏿‍⚕️', color: '#E3F2FD', border: '#1A4B8C' },
-    { name: 'Thandiwe C.',  role: 'Former Beneficiary', quote: 'I am living proof that it works.',        icon: '👩🏽',  color: '#FFF8E1', border: '#D4A017' },
-  ]
 
   const f = (key, val) => setForm(p => ({ ...p, [key]: val }))
 
-  const handleSubmit = () => {
-    setSubmitting(true)
-    setTimeout(() => { setSubmitting(false); setSubmitted(true) }, 1500)
+  const [sendMode, setSendMode] = useState('online')
+  const [sendError, setSendError] = useState('')
+  const handleSubmit = async () => {
+    setSubmitting(true); setSendError('')
+    const { consentPublish, consentName, ...rest } = form
+    const res = await sendForm('Story submission from website', {
+      ...rest,
+      'Consent to publish story': consentPublish ? 'Yes' : 'No',
+      'Consent to use name': form.anonymous ? 'Anonymous requested' : (consentName ? 'Yes' : 'No'),
+    })
+    setSubmitting(false)
+    if (res.ok) { setSendMode(res.mode); setSubmitted(true) }
+    else setSendError(`Sorry, your story could not be sent. Please email it to ${SITE.email}.`)
   }
 
   const canProceed1 = form.role && form.name
@@ -98,7 +104,7 @@ export default function ShareStoryPage() {
             Thank You, {form.anonymous ? 'Friend' : form.name.split(' ')[0]}!
           </h2>
           <p style={{ color: 'var(--text-light)', fontFamily: "'Lato', sans-serif", fontSize: '16px', lineHeight: 1.85, marginBottom: '24px' }}>
-            Your story has been received. Our communications team will review it carefully and may reach out to you at <strong style={{ color: 'var(--purple)' }}>{form.email || 'the contact provided'}</strong>.
+            {sendMode === 'mailto' ? 'Your email app has opened with your story ready — please press Send there to deliver it to us. Once received, our team will review it carefully and may reach out to you at' : 'Your story has been received. Our communications team will review it carefully and may reach out to you at'} <strong style={{ color: 'var(--purple)' }}>{form.email || 'the contact provided'}</strong>.
           </p>
           <div style={{ backgroundColor: '#F3E5F5', borderRadius: '16px', padding: '20px', marginBottom: '28px', border: '2px solid var(--purple)' }}>
             <p style={{ margin: 0, fontSize: '15px', fontFamily: "'Lato', sans-serif", color: 'var(--text)', lineHeight: 1.7 }}>
@@ -140,21 +146,6 @@ export default function ShareStoryPage() {
           </div>
         </div>
       </section>
-
-      {/* ════ STORY EXAMPLES STRIP ════ */}
-      <div style={{ backgroundColor: 'var(--purple)', padding: '20px 24px', overflowX: 'auto' }}>
-        <div style={{ maxWidth: '1100px', margin: '0 auto', display: 'flex', gap: '16px', justifyContent: 'center', flexWrap: 'wrap' }}>
-          {featuredStories.map((s, i) => (
-            <div key={i} style={{ display: 'flex', alignItems: 'center', gap: '10px', backgroundColor: 'rgba(255,255,255,0.1)', borderRadius: '50px', padding: '8px 16px 8px 10px', border: '1px solid rgba(255,255,255,0.15)', flexShrink: 0 }}>
-              <span style={{ fontSize: '22px' }}>{s.icon}</span>
-              <div>
-                <p style={{ margin: 0, fontSize: '12px', fontWeight: '700', color: 'var(--gold)', fontFamily: "'Lato', sans-serif" }}>{s.name} · {s.role}</p>
-                <p style={{ margin: 0, fontSize: '11px', color: 'rgba(255,255,255,0.7)', fontFamily: "'Lato', sans-serif", fontStyle: 'italic' }}>"{s.quote}"</p>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
 
       {/* ════ MAIN FORM ════ */}
       <section style={{ backgroundColor: 'var(--cream)', padding: '80px 24px' }}>
@@ -337,7 +328,7 @@ There is no wrong way to share this — just be honest and write from the heart.
                   </div>
                   <div>
                     <label style={lbl}>Phone Number</label>
-                    <input style={inp} placeholder="+260 XXX XXX XXX" value={form.phone} onChange={e => f('phone', e.target.value)} />
+                    <input style={inp} placeholder="+260 …" value={form.phone} onChange={e => f('phone', e.target.value)} />
                   </div>
                 </div>
                 <p style={{ fontSize: '12px', color: 'var(--text-light)', fontFamily: "'Lato', sans-serif", marginTop: '-8px', marginBottom: '24px' }}>
@@ -405,9 +396,10 @@ There is no wrong way to share this — just be honest and write from the heart.
                     {submitting ? '⏳ Submitting…' : '💛 Submit My Story'}
                   </button>
                 </div>
+                {sendError && <p style={{ color:'#C62828', fontSize:'13px', fontFamily:"'Lato', sans-serif", marginTop:'10px' }}>⚠️ {sendError}</p>}
 
                 <p style={{ textAlign: 'center', fontSize: '12px', color: 'var(--text-light)', fontFamily: "'Lato', sans-serif", marginTop: '14px' }}>
-                  🔒 Your story will be reviewed by our team before any publication. You can withdraw consent at any time by emailing <strong>stories@bupefoundation.org</strong>.
+                  🔒 Your story will be reviewed by our team before any publication. You can withdraw consent at any time by emailing <strong>thebupefoundation@gmail.com</strong>.
                 </p>
               </div>
             )}

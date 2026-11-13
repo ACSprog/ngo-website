@@ -206,8 +206,8 @@ export default function CookiePolicyPage() {
             <p style={prose}>If you have any questions about our use of cookies, please contact:</p>
             <div style={{ backgroundColor: '#FFF8E1', borderRadius: '16px', padding: '24px', border: '2px solid #D4A017', marginTop: '16px' }}>
               <p style={{ margin: '0 0 8px', fontFamily: "'Playfair Display', serif", color: '#D4A017', fontSize: '18px' }}>Bupe Foundation</p>
-              <p style={{ margin: '0 0 4px', fontSize: '14px', fontFamily: "'Lato', sans-serif", color: 'var(--text)' }}>📧 privacy@bupefoundation.org</p>
-              <p style={{ margin: '0 0 4px', fontSize: '14px', fontFamily: "'Lato', sans-serif", color: 'var(--text)' }}>📞 +260 97X XXX XXX</p>
+              <p style={{ margin: '0 0 4px', fontSize: '14px', fontFamily: "'Lato', sans-serif", color: 'var(--text)' }}>📧 thebupefoundation@gmail.com</p>
+              <p style={{ margin: '0 0 4px', fontSize: '14px', fontFamily: "'Lato', sans-serif", color: 'var(--text)' }}>📞 +260 97 322 9312</p>
             </div>
           </section>
 

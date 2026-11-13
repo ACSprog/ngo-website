@@ -1,24 +1,7 @@
 'use client'
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
-
-const team = [
-  { name: '[Founder Name]',     position: 'Founder & Executive Director', bio: 'A passionate advocate for orphaned children with over 10 years of experience in community development. Founded Bupe Foundation with a vision to restore hope to every forgotten child.',                                    avatar: '👨🏾', email: 'founder@bupefoundation.org' },
-  { name: '[Chairperson Name]', position: 'Board Chairperson',             bio: "Brings strong leadership and governance experience to guide the foundation's strategic direction and ensure accountability to all stakeholders.",                                                                          avatar: '👩🏾', email: 'board@bupefoundation.org' },
-  { name: '[Programs Manager]', position: 'Programs Manager',              bio: 'Oversees all foundation programs ensuring every child receives quality care, education and emotional support. Dedicated to measurable impact.',                                                                             avatar: '👨🏿', email: 'programs@bupefoundation.org' },
-  { name: '[Finance Officer]',  position: 'Finance & Admin Officer',       bio: 'Ensures financial integrity, transparency and accountability in all foundation operations. Manages donor funds with the utmost responsibility.',                                                                            avatar: '👩🏽', email: 'finance@bupefoundation.org' },
-  { name: '[Field Officer]',    position: 'Field Officer',                 bio: 'Works directly with children and communities on the ground. The boots on the ground ensuring our programs reach those who need them most.',                                                                                 avatar: '👨🏾', email: 'field@bupefoundation.org' },
-  { name: '[Communications]',   position: 'Communications Officer',        bio: 'Tells the stories of hope and transformation. Manages all communications, social media and donor relations for the foundation.',                                                                                           avatar: '👩🏾', email: 'comms@bupefoundation.org' },
-]
-
-const milestones = [
-  { year: '2018', title: 'Foundation Established', desc: 'Bupe Foundation was officially registered and began serving its first 10 children in Lusaka.' },
-  { year: '2019', title: 'First School Program',   desc: 'Launched education support program helping 35 children access quality schooling.' },
-  { year: '2020', title: 'Community Kitchens',     desc: 'Started nutrition program providing daily meals to over 80 vulnerable children.' },
-  { year: '2021', title: 'Regional Expansion',     desc: 'Extended operations to 3 new communities reaching over 150 children and families.' },
-  { year: '2022', title: 'International Partners', desc: 'Partnered with 5 international organizations strengthening our programs and reach.' },
-  { year: '2023', title: '250+ Children Served',   desc: 'Milestone achieved — over 250 children supported across 18 communities in Zambia.' },
-]
+import { team, milestones, governance } from '../data/about'
 
 const values = [
   { icon: '✝️', title: 'Faith',     desc: 'Everything we do is rooted in Christ-centered love and biblical values.',              color: '#F3E5F5', border: '#6B2D8B' },
@@ -27,15 +10,6 @@ const values = [
   { icon: '⭐', title: 'Dignity',   desc: "Every child has value, purpose and dignity in our eyes and God's eyes.",              color: '#FFF8E1', border: '#D4A017' },
   { icon: '🤝', title: 'Integrity', desc: 'We operate with transparency, accountability and clean intentions always.',           color: '#E3F2FD', border: '#1A4B8C' },
   { icon: '🕊️', title: 'Hope',     desc: 'Restoring hope and new beginnings to every child we serve.',                          color: '#E8F5E9', border: '#2E7D32' },
-]
-
-const governance = [
-  { label: 'Registration Number', value: 'REG/NGO/XXXX/2018',     icon: '📋' },
-  { label: 'Registration Body',   value: 'NGO Board of Zambia',    icon: '🏛️' },
-  { label: 'Tax Status',          value: 'Non-Profit Organization', icon: '💼' },
-  { label: 'Registered Office',   value: 'Lusaka, Zambia',         icon: '📍' },
-  { label: 'Year Established',    value: '2018',                   icon: '📅' },
-  { label: 'Annual Audit',        value: 'Independently Audited',  icon: '✅' },
 ]
 
 export default function AboutPage() {
@@ -130,6 +104,8 @@ export default function AboutPage() {
         </div>
       </section>
 
+      {milestones.length > 0 && (
+      <>
       {/* TIMELINE */}
       <section style={{ backgroundColor: 'var(--white)', padding: '80px 24px' }}>
         <div style={{ maxWidth: '800px', margin: '0 auto' }}>
@@ -153,7 +129,11 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
+      </>
+      )}
 
+      {team.length > 0 && (
+      <>
       {/* TEAM */}
       <section style={{ backgroundColor: 'var(--cream)', padding: '80px 24px' }}>
         <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
@@ -187,7 +167,11 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
+      </>
+      )}
 
+      {governance.length > 0 && (
+      <>
       {/* GOVERNANCE */}
       <section style={{ backgroundColor: 'var(--white)', padding: '80px 24px' }}>
         <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
@@ -211,20 +195,6 @@ export default function AboutPage() {
               ))}
             </div>
             <div>
-              <h3 style={{ fontFamily: "'Playfair Display', serif", color: 'var(--purple)', fontSize: '22px', marginBottom: '24px' }}>📁 Documents & Downloads</h3>
-              {[{ title: 'Certificate of Registration', size: 'PDF • 245KB', icon: '📜', color: '#F3E5F5' },{ title: 'Annual Report 2023', size: 'PDF • 1.2MB', icon: '📊', color: '#E8F5E9' },{ title: 'Financial Audit Report', size: 'PDF • 890KB', icon: '💰', color: '#FFF8E1' },{ title: 'Board Constitution', size: 'PDF • 560KB', icon: '⚖️', color: '#E3F2FD' },{ title: 'Child Protection Policy', size: 'PDF • 320KB', icon: '🛡️', color: '#FCE4EC' }].map(doc => (
-                <a key={doc.title} href="#" style={{ display: 'flex', alignItems: 'center', gap: '16px', padding: '16px', backgroundColor: doc.color, borderRadius: '12px', marginBottom: '12px', textDecoration: 'none', transition: 'transform 0.2s ease' }}
-                  onMouseEnter={e => e.currentTarget.style.transform = 'translateX(6px)'}
-                  onMouseLeave={e => e.currentTarget.style.transform = 'translateX(0)'}
-                >
-                  <span style={{ fontSize: '28px' }}>{doc.icon}</span>
-                  <div style={{ flex: 1 }}>
-                    <p style={{ fontSize: '15px', fontWeight: '700', color: 'var(--text)', margin: '0 0 2px', fontFamily: "'Lato', sans-serif" }}>{doc.title}</p>
-                    <p style={{ fontSize: '12px', color: 'var(--text-light)', margin: 0, fontFamily: "'Lato', sans-serif" }}>{doc.size}</p>
-                  </div>
-                  <span style={{ color: 'var(--purple)', fontSize: '18px' }}>⬇</span>
-                </a>
-              ))}
               <div style={{ marginTop: '24px', padding: '20px', background: 'linear-gradient(135deg, var(--purple-dark), var(--purple))', borderRadius: '16px' }}>
                 <p style={{ fontFamily: "'Playfair Display', serif", fontSize: '18px', marginBottom: '8px', color: 'var(--gold)' }}>🏛️ Board of Governors</p>
                 <p style={{ fontSize: '14px', color: 'rgba(255,255,255,0.8)', fontFamily: "'Lato', sans-serif", lineHeight: '1.7', margin: '0 0 12px' }}>Our foundation is governed by an independent board ensuring strategic oversight, financial accountability and ethical operations.</p>
@@ -234,6 +204,8 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
+      </>
+      )}
 
       <div className="scripture-band">
         <h2>"He Left 99 To <span>Find Me."</span></h2>
